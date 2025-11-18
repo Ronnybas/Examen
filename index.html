@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Productos</title>
+    <style>
+        /* Asegura que el tamaño de los elementos sea manejable */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Estilo general del cuerpo */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #f0f8ff, #d0e7f9); /* Fondo con un degradado de azul suave */
+            color: #333;
+        }
+
+        /* Estilo del encabezado */
+        header {
+            background-color: #af4386ff; /* Fondo verde */
+            padding: 30px;
+            text-align: center;
+            font-size: 36px;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra suave */
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 48px;
+            letter-spacing: 1px;
+        }
+
+        /* Imagen en el encabezado */
+        header img {
+            width: 250px; /* Tamaño de la imagen */
+            margin-bottom: 20px;
+        }
+
+        /* Estilo de la barra de navegación lateral */
+        nav {
+            float: left;
+            width: 20%; /* Barra de navegación con 20% de ancho */
+            height: 100vh; /* Altura completa de la ventana */
+            background: #333; /* Fondo oscuro */
+            color: white;
+            padding: 20px;
+            position: fixed;
+            top: 0;
+            box-shadow: 4px 0 6px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin: 20px 0;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            display: block;
+            border-radius: 5px;
+            transition: background-color 0.3s, padding-left 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #4CAF50; /* Efecto hover con fondo verde */
+            padding-left: 15px;
+        }
+
+        /* Estilo del contenido principal */
+        article {
+            float: left;
+            padding: 20px;
+            width: 80%; /* Ancho del contenido principal */
+            background-color: #fff;
+            margin-left: 20%; /* Desplazado para hacer espacio a la barra lateral */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin-top: 30px;
+            padding-bottom: 60px; /* Asegura espacio debajo del contenido */
+        }
+
+        /* Asegura que el contenido se vea bien en dispositivos pequeños */
+        section::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        /* Estilo del pie de página */
+        footer {
+            background-color: #333;
+            padding: 15px;
+            text-align: center;
+            color: white;
+            width: 100%;
+            position: relative;
+            bottom: 0;
+            box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* Estilo de los campos de formulario */
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        input[type="number"] {
+            width: 60%;
+        }
+
+        select {
+            background-color: #f9f9f9;
+        }
+
+        /* Estilo de los botones */
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            padding: 14px 20px;
+            width: 48%;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        button[type="reset"] {
+            background-color: #f44336;
+        }
+
+        button:hover {
+            background-color: #45a049; /* Efecto hover con verde más oscuro */
+        }
+
+        button[type="reset"]:hover {
+            background-color: #d32f2f; /* Efecto hover con rojo más oscuro */
+        }
+
+        /* Estilo de la tabla */
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f1f1f1;
+            color: #333;
+            font-weight: bold;
+        }
+
+        td {
+            background-color: #f9f9f9;
+        }
+
+        /* Efecto de hover sobre las filas de la tabla */
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* Título de la tabla de productos */
+        .tabla-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #151615ff;
+            margin-bottom: 20px;
+        }
+         /* Diseño responsive para dispositivos pequeños */
+        @media (max-width: 600px) {
+            nav, article {
+                width: 100%;
+                height: auto;
+                margin-left: 0;
+            }
+
+            .btn-container {
+                flex-direction: column; /* Los botones se apilan en dispositivos pequeños */
+            }
+
+            button {
+                width: 100%; /* Los botones ocupan todo el ancho en pantallas pequeñas */
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <img src="logo.jpg" alt="Logo Tienda de Productos" width="1500">
+        <h1>Tienda de Productos</h1>
+    </header>
+
+
+    <!-- Barra de navegación lateral -->
+    <nav>
+        <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#">Productos</a></li>
+            <li><a href="#">Contacto</a></li>
+            <li><a href="#">Ayuda</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenedor principal con formulario -->
+    <section>
+        <article>
+            <h2>Formulario de Compra</h2>
+            <form action="procesar.php" method="post" id="form-compra" onsubmit="return validarFormulario()">
+                <fieldset>
+                    <legend>Datos del Comprador</legend>
+
+                    <label for="cedula">Cédula:</label>
+                    <input type="text" id="cedula" name="cedula" pattern="[0-9]+" required>
+
+                    <label for="nombre">Apellidos y Nombres:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+
+                    <label for="fecha">Fecha de Compra:</label>
+                    <input type="date" id="fecha" name="fecha" required>
+                </fieldset>
+
+                <fieldset>
+                    <legend class="tabla-title">Tabla de Productos</legend>
+                    <table>
+                        <tr>
+                            <td>Producto 1:</td>
+                            <td>
+                                <select name="producto1" required>
+                                    <option value="12.50">Camiseta - $12.50</option>
+                                    <option value="8.75">Gorra - $8.75</option>
+                                    <option value="15.00">Pantalón - $15.00</option>
+                                    <option value="6.25">Bufanda - $6.25</option>
+                                    <option value="10.00">Zapatos - $10.00</option>
+                                </select>
+                            </td>
+                            <td><input type="number" name="cantidad1" required min="1"></td>
+                        </tr>
+                        <tr>
+                            <td>Producto 2:</td>
+                            <td>
+                                <select name="producto2" required>
+                                    <option value="12.50">Camiseta - $12.50</option>
+                                    <option value="8.75">Gorra - $8.75</option>
+                                    <option value="15.00">Pantalón - $15.00</option>
+                                    <option value="6.25">Bufanda - $6.25</option>
+                                    <option value="10.00">Zapatos - $10.00</option>
+                                </select>
+                            </td>
+                            <td><input type="number" name="cantidad2" required min="1"></td>
+                        </tr>
+                        <tr>
+                            <td>Producto 3:</td>
+                            <td>
+                                <select name="producto3" required>
+                                    <option value="12.50">Camiseta - $12.50</option>
+                                    <option value="8.75">Gorra - $8.75</option>
+                                    <option value="15.00">Pantalón - $15.00</option>
+                                    <option value="6.25">Bufanda - $6.25</option>
+                                    <option value="10.00">Zapatos - $10.00</option>
+                                </select>
+                            </td>
+                            <td><input type="number" name="cantidad3" required min="1"></td>
+                        </tr>
+                    </table>
+                </fieldset>
+
+                <!-- Contenedor para los botones -->
+                <div class="btn-container">
+                    <button type="submit">Procesar Compra</button>
+                    <button type="reset">Cancelar Compra</button>
+                </div>
+            </form>
+        </article>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>Desarrollado por: Ronny Bastidas</p>
+        <p>Contacto: rabastidas@espe.com</p>
+        <p>Telefono: 0962149622</p>
+    </footer>
+
+    <script>
+        /* Función para validar el formulario antes de enviarlo */
+        function validarFormulario() {
+            let cedula = document.getElementById("cedula").value;
+            let cantidad1 = document.getElementsByName("cantidad1")[0].value;
+            let cantidad2 = document.getElementsByName("cantidad2")[0].value;
+            let cantidad3 = document.getElementsByName("cantidad3")[0].value;
+
+            /* Validar que la cédula contenga solo números */
+            if (!cedula.match(/^[0-9]+$/)) {
+                alert("La cédula solo debe contener números.");
+                return false;
+            }
+            /* Validar que las cantidades sean mayores a 0 */
+            if (cantidad1 <= 0 || cantidad2 <= 0 || cantidad3 <= 0) {
+                alert("Las cantidades deben ser números mayores a cero.");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>
